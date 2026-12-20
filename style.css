@@ -1,0 +1,310 @@
+:root {
+  --spotify-green: rgb(192, 42, 42);
+  --spotify-green-dark: rgb(192, 192, 42);
+  --bg: #121212;
+  --bg-2: #181818;
+  --card: #202020;
+  --panel: #171717;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(237, 240, 238, 0.14), transparent 35%),
+    linear-gradient(135deg, #0b0b0b 0%, #121212 35%, #181818 100%);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.auth-page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  background: rgba(24, 24, 24, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1.05fr 1.35fr;
+  backdrop-filter: blur(12px);
+  place-items: stretch;
+}
+
+.auth-panel {
+  padding: 52px 42px;
+}
+
+.auth-panel-left {
+  background: linear-gradient(180deg, rgb(192, 42, 42), rgba(243, 255, 5, 0.572));
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-panel-left h1 {
+  margin-top: 24px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.auth-panel-left p {
+  margin-top: 18px;
+  color: white;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.auth-illustration {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-illustration img {
+  width: min(100%, 310px);
+  border-radius: 22px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.feature-list {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feature-list span {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: #e7e7e7;
+  font-size: 0.82rem;
+}
+
+.auth-panel-right {
+  background: #121212;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-panel-right h2 {
+  width: 100%;
+  max-width: 420px;
+  font-size: 2.2rem;
+  margin-bottom: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 auto;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  color: #eaeaea;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 14px;
+  background: #1f1f1f;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input::placeholder {
+  color: #7a7a7a;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: rgb(192, 42, 42);
+  box-shadow: 0 0 0 4px rgba(192, 42, 42, 0.14);
+}
+
+.primary-btn {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--spotify-green), var(--spotify-green-dark));
+  color: #04130a;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  margin-top: 8px;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.switch-link {
+  margin-top: 22px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.switch-link a {
+  color: var(--spotify-green);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+/* Covers the page and focuses attention on the message dialog. */
+.message-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.72); /* Dim the page behind the dialog. */
+  backdrop-filter: blur(8px); /* Soften the content behind the overlay. */
+  animation: message-fade-in 0.2s ease-out; /* Fade in instead of appearing suddenly. */
+}
+
+/* Controls the size, spacing, color, and shape of the message box. */
+.message-dialog {
+  width: min(420px, 100%);
+  padding: 32px;
+  background: #202020;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  animation: message-rise-in 0.25s ease-out; /* Lift the box into view. */
+}
+
+/* Shared heading and message text styles. */
+.message-dialog h2 {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 1.65rem;
+}
+
+.message-dialog p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Yellow identifies a successful action. */
+.message-dialog.success h2 {
+  color: #f0d300;
+}
+
+/* Red identifies a problem that needs the user's attention. */
+.message-dialog.error h2 {
+  color: #ff7979;
+}
+
+/* Main action used to dismiss the dialog. */
+.message-button {
+  margin-top: 24px;
+  min-width: 130px;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, var(--spotify-green), var(--spotify-green-dark));
+  color: #171717;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease; /* Smooth hover feedback. */
+}
+
+/* Make it clear that the button is interactive. */
+.message-button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Keep keyboard users aware of which control is selected. */
+.message-button:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 3px;
+}
+
+/* Animation for the full-screen background. */
+@keyframes message-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Animation for the dialog itself. */
+@keyframes message-rise-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 720px) {
+  /* Reduce spacing and stack the card on narrow screens. */
+  body {
+    padding: 18px;
+  }
+
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-panel {
+    padding: 32px 22px;
+  }
+
+  .auth-panel-left {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand p {
+    color: red;
+  }
+}

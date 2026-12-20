@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Th t S n le T re d</title>
+    <link rel="stylesheet" href="music-detail.css">
+    <link rel="icon" type="image/x-icon" href="../Sinner Icons/101px-Ryoshu_Icon.webp">
+</head>
+<body>
+    <main class="music-detail">
+        <a class="back-link" href="CantoIX.html">&larr; Back to menu</a>
+
+        <section class="track-intro">
+            <div class="cover-placeholder">
+                <img src="Canto 9 Images/Canto 9 Boss 9 Battle Theme.PNG" alt="Replace with album artwork">
+            </div>
+
+            <div class="track-heading">
+                <span class="track-label">Featured soundtrack</span>
+                <h1>M ga[無我]</h1>
+                <h2>by Studio EIM</h2>
+                <p>"C t a d  s v r. E e yt i g. Wha e er t ey a e. W oe er t ey a e." - R os u</p>
+                <div class="track-meta"></div>
+            </div>
+
+            <button class="play-button" id="play-button" type="button" aria-label="Play track">&#9654;</button>
+        </section>
+
+        <section class="description-panel">
+            <span class="track-label">Ab ut th s tr ck</span>
+            <p class="track-description">"And so, little by little, I forget the smile that I can never afford to lose..."</p>
+        </section>
+    </main>
+
+<audio id="background-music" autoplay loop>
+  <source src="../All websites SFX, VFX/Limbus_Company_OST_-_Window.mp3" type="audio/mpeg">
+</audio>
+<audio id="track-audio" preload="metadata">
+    <!-- Replace this source with the track for this detail page. -->
+    <source src="../All websites SFX, VFX/Limbus Company OST - Canto IX Boss 10 Battle Theme.mp3" type="audio/mpeg">
+</audio>
+    <script src="music-detail.js"></script>
+    <script src="music.js"></script>
+</body>
+</html>

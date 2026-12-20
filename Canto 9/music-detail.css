@@ -1,0 +1,209 @@
+* { box-sizing: border-box; }
+
+:root {
+    --accent: rgb(192, 42, 42);
+    --accent-light: rgb(192, 192, 42);
+    --page: #121212;
+    --panel: rgba(24, 24, 24, 0.86);
+    --muted: #b3b3b3;
+    --border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(circle at top, rgba(185, 29, 29, 0.16), transparent 35%), linear-gradient(135deg, #0b0b0b 0%, #121212 35%, #181818 100%);
+}
+
+.music-detail {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 26px;
+    padding: 10px 17px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+.track-intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(28px, 6vw, 72px);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(192, 42, 42, 0.2), rgba(32, 32, 32, 0.74));
+}
+
+.cover-placeholder {
+    width: min(42%, 360px);
+    aspect-ratio: 1;
+    flex: 0 0 min(42%, 360px);
+    overflow: hidden;
+    border: 5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.4);
+}
+
+.cover-placeholder img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.cover-placeholder:hover img {
+    transform: scale(1.04);
+}
+
+.track-heading {
+    align-self: center;
+    flex: 1;
+}
+
+.track-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--accent-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.track-heading h1,
+.track-heading h2,
+.track-heading p {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    line-height: 1.15;
+}
+
+.track-heading h1 {
+    margin-bottom: 8px;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1;
+}
+
+.track-heading h2 {
+    color: var(--muted);
+    font-size: 1.15rem;
+}
+
+.track-heading p {
+    font-style: italic;
+    color: #e9e9e9;
+}
+
+.track-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.track-meta span + span::before {
+    content: '/';
+    margin-right: 18px;
+    color: var(--accent);
+}
+
+.play-button {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.play-button:hover,
+.play-button.is-playing {
+    background: var(--accent-light);
+    color: #151515;
+    transform: scale(1.06);
+}
+
+.description-panel {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(18, 18, 18, 0.8);
+}
+
+.track-description {
+    max-width: 800px;
+    margin: 0;
+    color: #e5e5e5;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.27;
+}
+
+@media (max-width: 560px) {
+    .music-detail {
+        padding: 18px;
+    }
+
+    .track-intro {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .cover-placeholder {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.12;
+        flex-basis: 100%;
+    }
+
+    .track-heading h1,
+    .track-heading h2,
+    .track-heading p,
+    .track-description {
+        font-size: 0.95rem;
+    }
+
+    .play-button {
+        right: 18px;
+        bottom: auto;
+        top: 18px;
+    }
+}

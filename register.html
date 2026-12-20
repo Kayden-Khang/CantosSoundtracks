@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon"type="image/x-icon" href="Support_Icon.webp">
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-panel auth-panel-left">
+          <div class="auth-illustration">
+            <img src="limming.webp" alt="Music and shopping illustration" />
+          </div>
+          <div class="brand">
+            <h1>Join our company.</h1>
+          </div>
+          <p>Join our company to unlock exclusive benefits and personalized experiences.</p>
+        </div>
+
+        <div class="auth-panel auth-panel-right">
+          <h2>REGISTER</h2>
+          <form id="registerForm" class="auth-form">
+            <div class="input-group">
+              <label for="registerName">Full name</label>
+              <input type="text" id="registerName" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="input-group">
+              <label for="registerUsername">Manager ID</label>
+              <input type="text" id="registerUsername" placeholder="Choose a Manager ID" required />
+            </div>
+
+            <div class="input-group">
+              <label for="registerPassword">Password</label>
+              <input type="password" id="registerPassword" placeholder="Create a password" required />
+            </div>
+
+            <div class="input-group">
+              <label for="registerConfirmPassword">Confirm password</label>
+              <input type="password" id="registerConfirmPassword" placeholder="Confirm your password" required />
+            </div>
+
+            <button type="submit" class="primary-btn">Create Manager Account</button>
+          </form>
+
+          <p class="switch-link">
+            Already a Manager?
+            <a href="login.html">Sign in here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

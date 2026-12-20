@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sign</title>
+    <link rel="stylesheet" href="music-detail.css">
+    <link icon rel="icon" type="image/png" href="../Sinner Icons/100px-Sinclair_Icon.webp">
+</head>
+<body>
+    <main class="music-detail">
+        <a class="back-link" href="CantoIX.html">&larr; Back to menu</a>
+
+        <section class="track-intro">
+            <div class="cover-placeholder">
+                <img src="Canto 9 Images/Canto 9 Boss 7 Battle Theme.PNG" alt="Replace with album artwork">
+            </div>
+
+            <div class="track-heading">
+                <span class="track-label">Featured soundtrack</span>
+                <h1>Canto IX Boss 7 Battle Theme</h1>
+                <h2>by Studio EIM</h2>
+                <p>"The Smoke... was blue." - A Certain Someone</p>
+                <div class="track-meta"></div>
+            </div>
+
+            <button class="play-button" id="play-button" type="button" aria-label="Play track">&#9654;</button>
+        </section>
+
+        <section class="description-panel">
+            <span class="track-label">About this track</span>
+            <p class="track-description">"I should leave now. Before the longing gets worse."</p><p>"I might be returned to where I came from, but perhaps this is simply the end of the road for me, like death. Neither you nor I will know whether this is how I die. Still..."</p><p>"Even if this is where I end... even if my entire existence boils down to serving this moment and nothing more..."</p><p>"... I'm glad I got to spend my last moments with you guys, instead of being surrounded by dying comrades. And that's good enough for me."</p><p>"Oh, and Miss Faust?"</p><p>"Don't grieve everything all at once."</p><p>"That's the only advice I have for you."</p>
+        </section>
+    </main>
+
+<audio id="background-music" autoplay loop>
+  <source src="../All websites SFX, VFX/Limbus_Company_OST_-_Window.mp3" type="audio/mpeg">
+</audio>
+<audio id="track-audio" preload="metadata">
+    <!-- Replace this source with the track for this detail page. -->
+    <source src="../All websites SFX, VFX/Limbus Company OST - Canto IX Boss 7 Battle Theme.mp3" type="audio/mpeg">
+</audio>
+    <script src="music-detail.js"></script>
+    <script src="music.js"></script>
+</body>
+</html>

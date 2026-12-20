@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Music Detail</title>
+
+    <link rel="stylesheet" href="music-detail.css">
+</head>
+
+<body>
+
+    <main class="music-detail">
+
+        <a class="back-link" href="OtherSoundtracks.html">
+            &larr; Back to menu
+        </a>
+
+        <section class="track-intro">
+
+            <div class="cover-placeholder">
+                <img id="track-cover"
+                     src=""
+                     alt="Album artwork">
+            </div>
+
+            <div class="track-heading">
+
+                <span class="track-label">
+                    Featured soundtrack
+                </span>
+
+                <h1 id="track-name">Loading...</h1>
+
+                <h2 id="track-artist"></h2>
+
+                <div class="track-meta" id="track-meta"></div>
+
+            </div>
+
+            <button class="play-button"
+                    id="play-button"
+                    type="button"
+                    aria-label="Play track">
+                &#9654;
+            </button>
+
+        </section>
+
+        <section class="description-panel">
+
+            <span class="track-label">About this track</span>
+
+            <p class="track-description" id="track-description">
+                Listen to this song preview.
+            </p>
+
+        </section>
+
+        <!-- Audio của bài hát hiện tại -->
+        <audio id="track-audio" preload="none"></audio>
+
+    </main>
+
+    <script src="music-detail.js"></script>
+
+</body>
+</html>
